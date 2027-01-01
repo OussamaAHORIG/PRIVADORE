@@ -1,3 +1,4 @@
+
 package ma.privadore.api.config;
 
 import org.springframework.context.annotation.Bean;
@@ -11,12 +12,23 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/api/v1/categories/**").permitAll()
+
+                        // Public storefront endpoints
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/v1/categories",
+                                "/api/v1/categories/**",
+                                "/api/v1/sizes",
+                                "/api/v1/sizes/**",
+                                "/api/v1/colors",
+                                "/api/v1/colors/**"
+                        ).permitAll()
+
+                        // All other endpoints require authentication
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())
