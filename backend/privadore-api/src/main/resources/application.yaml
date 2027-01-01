@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: privadore-api
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5433/privadore_db
+    username: privadore_user
+    password: privadore_dev_password
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+  flyway:
+    enabled: true
